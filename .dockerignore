@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env*.local
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+README.md
+MULAKAT-HAZIRLIK.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+.vscode
+.idea
+coverage

@@ -1,0 +1,42 @@
+# Frontend container — Laravel API ile aynı external Docker network'üne bağlanır.
+#
+# Önkoşul: Host'ta network bir kez oluşturulmuş olmalı:
+#   docker network create task-app
+#
+# Backend (task-service) compose'u da bu external network'ü kullanır.
+# Container içinden Laravel'a alias üzerinden ("app:80") erişilir.
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    image: task-frontend:latest
+    container_name: task-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Container içinden Laravel'a erişim — alias "app", iç port 80.
+      API_BASE_URL: ${API_BASE_URL:-http://app:80/api/v1}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      COOKIE_NAME: ${COOKIE_NAME:-task_token}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      NODE_ENV: production
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  # Manuel oluşturulan ortak external network.
+  # Backend (task-service) compose'u da aynı network'e bağlanır.
+  backend:
+    name: task-app
+    external: true
