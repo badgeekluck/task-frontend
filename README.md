@@ -166,14 +166,6 @@ Hata formatı her endpoint'te aynı:
 
 `src/lib/form-utils.ts` bu formatı react-hook-form'un `setError` API'sine eşler — alana özel hatalar input'un altında, eşlenmemiş hatalar form üstünde özet olarak gösterilir.
 
-## Geliştirme Notları
-
-- **URL state senkronu**: `/tasks` sayfasındaki tüm filtreler URL'e yansır. Paylaşılabilir, geri tuşu ile gezilebilir.
-- **Debounced search**: 350ms — kullanıcı yazmayı bitirmeden istek atılmaz.
-- **React Query devtools**: Sadece development modunda yüklenir.
-- **Pagination**: Laravel'in resource collection meta'sından beslenir (`current_page`, `last_page`, `total`, ...).
-- **CSRF**: Sanctum token modunda CSRF gerektirmez. Cookie-mode'a geçilirse `/sanctum/csrf-cookie` çağrısı eklenmelidir.
-
 ## Production Kontrol Listesi
 
 - `COOKIE_SECURE=true` (HTTPS arkasında)
